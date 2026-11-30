@@ -10,6 +10,15 @@
 <meta property="og:description" content="Formal methods, blockchain security, AI safety.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://devrashie.space/">
+<script>
+  // Apply the saved theme (or the system one) before first paint; /potts.js adds the toggle.
+  (function () {
+    var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.dataset.theme = t ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  })();
+</script>
+<script src="/potts.js" defer></script>
 <style>
   :root {
     --bg:    #ffffff;
@@ -17,15 +26,27 @@
     --muted: #666666;
     --rule:  #e0e0e0;
     --epicycle-circle: rgba(0, 0, 0, .30);
+    color-scheme: light;
+  }
+
+  /* dark: picked with the Potts toggle, or the system setting until someone picks */
+  :root[data-theme="dark"] {
+    --bg:    #0d0d0d;
+    --fg:    #ededed;
+    --muted: #8c8c8c;
+    --rule:  #262626;
+    --epicycle-circle: rgba(237, 237, 237, .28);
+    color-scheme: dark;
   }
 
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --bg:    #0d0d0d;
       --fg:    #ededed;
       --muted: #8c8c8c;
       --rule:  #262626;
       --epicycle-circle: rgba(237, 237, 237, .28);
+      color-scheme: dark;
     }
   }
 
@@ -42,6 +63,7 @@
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color .25s ease, color .25s ease;
   }
 
   .page {
@@ -351,6 +373,8 @@
   }
   readThemeColors();
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readThemeColors);
+  // The Potts toggle (potts.js) fires this; wait out the .25s colour fade before reading.
+  document.addEventListener("themechange", function () { setTimeout(readThemeColors, 300); });
 
   // CSS scales the 480px buffer down to ~164px, so a lineWidth of 1 lands at a
   // third of a pixel. Express stroke widths in displayed pixels instead.

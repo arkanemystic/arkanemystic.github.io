@@ -91,20 +91,40 @@ function postPageHtml(post) {
 <meta property="og:site_name" content="${SITE_NAME}">
 <meta property="article:published_time" content="${post.date}">
 <meta name="twitter:card" content="summary">
+<script>
+  // Apply the saved theme (or the system one) before first paint; /potts.js adds the toggle.
+  (function () {
+    var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+    document.documentElement.dataset.theme = t ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  })();
+</script>
+<script src="/potts.js" defer></script>
 <style>
   :root {
     --bg:    #ffffff;
     --fg:    #000000;
     --muted: #666666;
     --rule:  #e0e0e0;
+    color-scheme: light;
+  }
+
+  /* dark: picked with the Potts toggle, or the system setting until someone picks */
+  :root[data-theme="dark"] {
+    --bg:    #0d0d0d;
+    --fg:    #ededed;
+    --muted: #8c8c8c;
+    --rule:  #262626;
+    color-scheme: dark;
   }
 
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --bg:    #0d0d0d;
       --fg:    #ededed;
       --muted: #8c8c8c;
       --rule:  #262626;
+      color-scheme: dark;
     }
   }
 
@@ -121,6 +141,7 @@ function postPageHtml(post) {
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color .25s ease, color .25s ease;
   }
 
   .page {
