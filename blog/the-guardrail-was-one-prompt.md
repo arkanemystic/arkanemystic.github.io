@@ -7,7 +7,7 @@ excerpt: Self-evolving agents can rewrite their own prompts, so we built one who
 
 # The guardrail was one line in the prompt
 
-This project was built for a MongoDB for Startups program hackathon, kudos to them for hosting a well organized and fun event. 
+This project was built for a MongoDB for Startups program hackathon, kudos to them for hosting a well organized and fun event. Couldn't have done it without this smart [fella](https://www.akhatri.dev/)!
 
 ## The problem
 
