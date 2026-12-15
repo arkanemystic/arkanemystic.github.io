@@ -1,6 +1,14 @@
 {
   "posts": [
     {
+      "title": "Selfish ethics",
+      "slug": "selfish-ethics",
+      "url": "/blog/selfish-ethics",
+      "date": "2026-12-15T00:00:00.000Z",
+      "dateFormatted": "December 15, 2026",
+      "excerpt": "The world is gray, but a strong sense of self means your choices don't have to be."
+    },
+    {
       "title": "The derivative of advice",
       "slug": "derivative-of-advice",
       "url": "/blog/derivative-of-advice",
